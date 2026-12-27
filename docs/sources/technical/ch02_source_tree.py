@@ -115,7 +115,7 @@ GROUPS = [
         ("scripts/test-remote.sh", "End-to-end tests of " + c("ngtop TARGET") + " against containers with sshd (Alpine, Debian, Debian with systemd); with " + c("--measure") + ", the measurements"),
         ("scripts/measure-remote.sh", "Shortcut for " + c("test-remote.sh --measure")),
         ("scripts/third-party.py", "Writes the list of third-party licences of the crates compiled into the binary"),
-        ("site/publish.sh", "Builds and publishes the web site"),
+        ("site/build.sh", "Builds the web site; GitHub Actions publishes it"),
         ("site/licence-page.py", "Builds the licence page from " + c("LICENSE.md")),
         ("site/landing/index.html", "The landing page"),
         ("site/landing/ngterm.css", "Style of the demonstration terminal on the page"),
@@ -206,8 +206,8 @@ S3 = p("Each folder outside " + c("src/") + " has one job.", lead=True) + \
          "and checks exit codes and output; " + c("third-party.py") + " reads " + c("cargo tree") + " and "
          + c("cargo metadata") + " and writes the licence list of the crates in the binary"],
         [c("site/"), "The web site of the project: the landing page with a demonstration terminal, the licence page "
-         "built from " + c("LICENSE.md") + ", and " + c("publish.sh") + " that builds " + c("site/public/")
-         + " and uploads it. The manuals of " + c("docs/") + " are published with it"],
+         "built from " + c("LICENSE.md") + ", and " + c("site/build.sh") + " that builds " + c("site/public/")
+         + ", published by " + c(".github/workflows/site.yml") + ". The manuals of " + c("docs/") + " are published with it"],
         [c("mockup/"), "HTML pages from which the interface was designed. " + c("mockup/tui.js") + " holds the "
          "original gradients; " + c("src/ui/theme.rs") + " repeats them in Rust"],
         [c("tests/fixtures/"), "Fake system trees, described in " + rif("Testing")],

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ngtop – Your Linux machine, at a glance</title>
-<link rel="canonical" href="https://ngtop.nicfio.it/">
+<link rel="canonical" href="https://nic-fio.github.io/NG-TOP/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ngtop">
 <meta property="og:title" content="ngtop – Your Linux machine, at a glance">
 <meta property="og:description" content="A system monitor for the terminal: btop + nvtop + the Windows Task Manager, in one static binary for any Linux.">
-<meta property="og:url" content="https://ngtop.nicfio.it/">
-<meta property="og:image" content="https://ngtop.nicfio.it/og.png">
+<meta property="og:url" content="https://nic-fio.github.io/NG-TOP/">
+<meta property="og:image" content="https://nic-fio.github.io/NG-TOP/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="ngtop is a system monitor for the terminal: btop + nvtop + the Windows Task Manager, in one static binary.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -130,13 +130,13 @@ footer a:hover{color:var(--ink)}
   <nav>
    <a class="logo" href="#top"><svg><use href="#logo"/></svg>ngtop</a>
    <a class="l" href="#features">Features</a><a class="l" href="#remote">Remote</a><a class="l" href="#screens">Screens</a><a class="l" href="#download">Get it</a><a class="l" href="#docs">Docs</a><a class="l" href="licence.html">Licence</a>
-   <a class="pill" href="download/ngtop" download>Download</a>
+   <a class="pill" href="@RELEASE@/ngtop" download>Download</a>
   </nav>
   <div class="c" id="top">
    <span class="badge">Version 1.7.0-rc1 · NVIDIA support (release candidate)</span>
    <h1>Your Linux machine, at a glance.</h1>
    <p class="sub">ngtop is a system monitor for the terminal: btop + nvtop + the Windows Task Manager, in one tool. One static binary, nothing to install.</p>
-   <div class="btns"><a class="pill" href="download/ngtop" download><svg class="i"><use href="#i-dl"/></svg>Download ngtop</a><a class="pill ghost" href="User%20Manual.html">Read the manual</a></div>
+   <div class="btns"><a class="pill" href="@RELEASE@/ngtop" download><svg class="i"><use href="#i-dl"/></svg>Download ngtop</a><a class="pill ghost" href="User%20Manual.html">Read the manual</a></div>
    <div class="note">Linux x86_64 · about @SIZE@ · no dependencies</div>
   </div>
  </div>
@@ -229,12 +229,12 @@ footer a:hover{color:var(--ink)}
    <span class="eyebrow" style="background:none;color:#fff;opacity:.85">Get it</span>
    <h2>Download. chmod. Run.</h2>
    <p class="lead">One file, nothing to install. Download it, make it executable, run it.</p>
-   <div class="cmd"><i>$</i> curl -LO https://ngtop.nicfio.it/download/ngtop &amp;&amp; chmod +x ngtop &amp;&amp; ./ngtop</div><br>
-   <a class="pill" href="download/ngtop" download><svg class="i"><use href="#i-dl"/></svg>Download ngtop 1.7.0-rc1</a>
-   <div class="facts"><span>Linux x86_64</span><span>@SIZE@</span><span>SHA-256 <code class="sha">@SHA256@</code></span><span><a href="download/SHA256SUMS">Verify: SHA256SUMS</a></span><span>No dependencies</span><span>Config: ~/.config/ngtop/config.toml</span><span>ngtop --dump: text summary</span></div>
+   <div class="cmd"><i>$</i> curl -LO @RELEASE@/ngtop &amp;&amp; chmod +x ngtop &amp;&amp; ./ngtop</div><br>
+   <a class="pill" href="@RELEASE@/ngtop" download><svg class="i"><use href="#i-dl"/></svg>Download ngtop 1.7.0-rc1</a>
+   <div class="facts"><span>Linux x86_64</span><span>@SIZE@</span><span>SHA-256 <code class="sha">@SHA256@</code></span><span><a href="@RELEASE@/SHA256SUMS">Verify: SHA256SUMS</a></span><span>No dependencies</span><span>Config: ~/.config/ngtop/config.toml</span><span>ngtop --dump: text summary</span></div>
   </div>
   <p class="tested"><b>Tested on</b> Ubuntu 24.04 · Debian 12 · Debian 10 · Fedora 41 · Arch Linux · Alpine 3.20 · openSUSE Tumbleweed · CentOS 7</p>
-  <div id="licence"><h3>Licence</h3>Free for any noncommercial use (PolyForm Noncommercial 1.0.0). For commercial use write to <a href="mailto:ngtop@nicfio.it">ngtop@nicfio.it</a>. <a href="licence.html">Read the licence</a>.</div>
+  <div id="licence"><h3>Licence</h3>Free for any noncommercial use (PolyForm Noncommercial 1.0.0). For commercial use open an <a href="https://github.com/nic-fio/NG-TOP/issues">issue on GitHub</a>. <a href="licence.html">Read the licence</a>.</div>
  </div>
 </section>
 

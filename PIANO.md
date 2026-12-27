@@ -36,7 +36,7 @@ mount di rete esclusi, servizi via systemctl/journalctl in JSON. Le azioni (segn
 
 ## Riepilogo — ngtop 1.0.0 (23/10/2026)
 Rust + ratatui, binario statico musl (~3.5 MB). Cinque sezioni, interfaccia e manuali in inglese, licenza PolyForm
-Noncommercial 1.0.0. Sito https://ngtop.nicfio.it (`site/publish.sh`), repository pubblico
+Noncommercial 1.0.0. Sito https://nic-fio.github.io/NG-TOP/ (dal 27/12/2026, `site/build.sh`), repository pubblico
 https://github.com/nic-fio/NG-TOP, rilascio v1.0.0. 175 test, 8 distribuzioni, ~1 % CPU, ~5.6 MB RAM.
 Da fare: NVIDIA (NVML), cronologia registrata, riga singola per tmux, watt CPU (RAPL); prova su RX 6800 reale e Intel xe;
 F3/F4 nella sezione Services aprono il filtro globale.

@@ -1,44 +1,42 @@
 #!/usr/bin/env bash
 # Copyright (c) 2026 Nicola Fiorillo
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# publish.sh - costruisce il sito di ngtop in site/public/ e lo pubblica su
-# https://ngtop.nicfio.it (VPS dell'autore, utente "progetti", /srv/www/ngtop.nicfio.it).
-#
-#   site/publish.sh            costruisce e pubblica
-#   site/publish.sh --build    solo costruzione (guardare prima site/public/)
+# build.sh - costruisce il sito di ngtop in site/public/. Lo lancia GitHub Actions
+# (.github/workflows/site.yml), che pubblica il risultato su GitHub Pages,
+# https://nic-fio.github.io/NG-TOP/, a ogni push che cambia il sito, i manuali o le licenze.
 #
 # Il sito: la pagina (site/landing/) con dimensione e SHA-256 del binario inseriti al build,
-# il terminale dimostrativo (ngterm.*, tui.js), i due manuali da docs/ (o una pagina "in
-# preparazione"), licence.html e decisions.html (generate da LICENSE.md e docs/), download/
-# (ngtop, SHA256SUMS, licenze), l'anteprima per i link (og.png), robots.txt e sitemap.xml.
+# il terminale dimostrativo (ngterm.*, tui.js), i due manuali da docs/, licence.html e
+# decisions.html (generate da LICENSE.md e docs/), l'anteprima per i link (og.png) e sitemap.xml.
+# I download sono i file della release GitHub vVERSIONE (da Cargo.toml): se la release non
+# esiste ancora lo script si ferma, e resta online il sito precedente.
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 OUT=$ROOT/site/public
-HOST=progetti@57.131.27.241
-DEST=/srv/www/ngtop.nicfio.it
-URL=https://ngtop.nicfio.it
+URL=https://nic-fio.github.io/NG-TOP
+VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' "$ROOT/Cargo.toml" | head -1)
+RELEASE=https://github.com/nic-fio/NG-TOP/releases/download/v$VERSION
+
+grep -qF "Download ngtop $VERSION<" "$ROOT/site/landing/index.html" ||
+    { echo "site/landing/index.html non nomina la versione $VERSION" >&2; exit 1; }
 
 rm -rf "$OUT"
-mkdir -p "$OUT/download"
+mkdir -p "$OUT"
 
-# binario: dist/ngtop, ricostruito con ./build.sh se manca o è più vecchio dei sorgenti
-if [ ! -x "$ROOT/dist/ngtop" ] || [ -n "$(find "$ROOT/src" "$ROOT/Cargo.toml" "$ROOT/Cargo.lock" -newer "$ROOT/dist/ngtop" -print -quit)" ]; then
-    "$ROOT/build.sh"
-fi
-DL=$OUT/download
-cp "$ROOT/dist/ngtop" "$DL/ngtop"
-(cd "$DL" && sha256sum ngtop > SHA256SUMS)
-SHA=$(cut -d' ' -f1 "$DL/SHA256SUMS")
-SIZE=$(stat -c %s "$DL/ngtop")
-SIZE_TXT=$(python3 -c "print('%.1f MB' % ($SIZE/1048576))")
-cp "$ROOT/LICENSE.md" "$DL/LICENSE.txt"
-cp "$ROOT/NOTICE.md" "$DL/NOTICE.txt"
-cp "$ROOT/THIRD-PARTY-LICENSES" "$DL/THIRD-PARTY-LICENSES.txt"
+# binario della release: serve solo per dimensione e SHA-256
+DL=$(mktemp -d)
+trap 'rm -rf "$DL"' EXIT
+for f in ngtop SHA256SUMS; do
+    curl -fsSL --retry 3 -o "$DL/$f" "$RELEASE/$f"
+done
+(cd "$DL" && sha256sum -c SHA256SUMS)
+SHA=$(sha256sum "$DL/ngtop" | cut -d' ' -f1)
+SIZE_TXT=$(python3 -c "print('%.1f MB' % ($(stat -c %s "$DL/ngtop")/1048576))")
 cp "$ROOT/THIRD-PARTY-LICENSES" "$OUT/third-party-licences.txt"
 
-# pagina: dimensione e SHA-256 del binario si inseriscono al build, mai a mano
-sed -e "s/@SIZE@/$SIZE_TXT/g" -e "s/@SHA256@/$SHA/g" "$ROOT/site/landing/index.html" > "$OUT/index.html"
+# pagina: indirizzo dei download, dimensione e SHA-256 si inseriscono al build, mai a mano
+sed -e "s/@SIZE@/$SIZE_TXT/g" -e "s/@SHA256@/$SHA/g" -e "s#@RELEASE@#$RELEASE#g" "$ROOT/site/landing/index.html" > "$OUT/index.html"
 cp "$ROOT/site/landing/ngterm.css" "$ROOT/site/landing/ngterm.js" "$ROOT/site/landing/tui.js" "$ROOT/site/og.png" "$OUT/"
 
 # manuali: quelli veri se ci sono, altrimenti una pagina provvisoria con lo stesso nome
@@ -86,11 +84,6 @@ python3 "$SEO" "$OUT/decisions.html" "$URL/decisions.html" \
     "ngtop design decisions and project history" \
     "Why ngtop is built the way it is: the design decisions D1 to D14, the history of the project and its known gaps."
 
-cat > "$OUT/robots.txt" <<TXT
-User-agent: *
-Allow: /
-Sitemap: $URL/sitemap.xml
-TXT
 TODAY=$(date +%F)
 {
     echo '<?xml version="1.0" encoding="UTF-8"?>'
@@ -104,19 +97,3 @@ TODAY=$(date +%F)
 
 echo "costruito $OUT:"
 (cd "$OUT" && find . -type f -printf '  %p  %s byte\n' | sort)
-
-[ "${1:-}" = --build ] && exit 0
-
-# il server diventa identico a site/public (niente rsync da nessuna delle due parti):
-# prima si riceve tutto in una cartella temporanea, poi si sostituisce il contenuto,
-# così una rete che cade a metà non lascia il sito vuoto
-tar -C "$OUT" -cf - --mode=u=rwX,go=rX . | ssh "$HOST" "set -eu
-  test -d '$DEST' || { echo 'cartella remota $DEST mancante (lanciare add-site.sh sulla VPS)' >&2; exit 1; }
-  tmp=\$(mktemp -d)
-  trap 'rm -rf \"\$tmp\"' EXIT
-  tar -C \"\$tmp\" -xf - --no-same-owner
-  test -s \"\$tmp/index.html\"
-  chmod 755 \"\$tmp\"
-  find '$DEST' -mindepth 1 -delete
-  cp -R \"\$tmp\"/. '$DEST'/"
-echo "pubblicato su $URL"

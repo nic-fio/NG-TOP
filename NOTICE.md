@@ -4,7 +4,8 @@ Required Notice: Copyright (c) 2026 Nicola Fiorillo (https://nicfio.it)
 
 ngtop — a system monitor for the terminal — is released under the **PolyForm
 Noncommercial License 1.0.0**. See [LICENSE.md](LICENSE.md). It is free for any
-noncommercial use; for commercial use write to **ngtop@nicfio.it**.
+noncommercial use; for commercial use open an issue at
+<https://github.com/nic-fio/NG-TOP/issues>.
 
 ## Third-party components
 

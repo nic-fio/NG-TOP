@@ -275,6 +275,16 @@ network, disks and services, in one program. Working rules:
   ones). The final 1.7.0 waits for the checklist of tests on real hardware in the
   technical manual.
 
+### D27. The website on GitHub Pages
+
+- **Decision of the owner, 27 December 2026.** The websites of the projects
+  leave the owner's server: this one is published on GitHub Pages,
+  https://nic-fio.github.io/NG-TOP/, by `.github/workflows/site.yml`. The
+  subdomain ngtop.nicfio.it (D14) and the address ngtop@nicfio.it (D12) are
+  retired.
+- **Contact:** GitHub issues, for commercial licences too.
+- **Downloads:** the files of the GitHub release.
+
 ---
 
 ## 3. History

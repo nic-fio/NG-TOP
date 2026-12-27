@@ -4,7 +4,7 @@
 """Builds licence.html from LICENSE.md: a short summary in plain language, the
 required notice, the full text of the PolyForm Noncommercial License 1.0.0 with
 a link to its official source, and the earlier licences of the project (their
-texts are published by publish.sh in licences/).
+texts are published by build.sh in licences/).
 Usage: licence-page.py LICENSE.md > licence.html
 Markdown understood: headings, paragraphs, numbered and bulleted lists,
 **bold**, `code`, [links](url) and <https://autolinks>."""
@@ -12,8 +12,8 @@ import html, re, sys
 
 # --- what changes from one project to the other
 NAME = "ngtop"
-SITE = "https://ngtop.nicfio.it"
-MAIL = "ngtop@nicfio.it"
+SITE = "https://nic-fio.github.io/NG-TOP"
+CONTACT = "https://github.com/nic-fio/NG-TOP/issues"
 REPO = "https://github.com/nic-fio/NG-TOP"
 CURRENT = "1.7.0-rc1"
 # (versions, licence, file published in licences/)
@@ -33,7 +33,6 @@ def inline(t):
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"(?<![\w*])\*([^*\s][^*]*?)\*(?![\w*])", r"<em>\1</em>", t)
     t = re.sub(r"`(.+?)`", r"<code>\1</code>", t)
-    t = re.sub(r"(?<![\w:/])(" + re.escape(MAIL) + r")", r'<a href="mailto:\1">\1</a>', t)
     return t
 
 
@@ -126,7 +125,7 @@ def licence_page(md):
 <section class="summary">
 <p><strong>%(name)s is free for any noncommercial use</strong>: personal use, study, hobby projects, and use by
 schools, charities and public bodies. For <strong>commercial use</strong>, including use at work inside a company,
-write to <a href="mailto:%(mail)s">%(mail)s</a>.</p>
+open an issue on GitHub: <a href="%(contact)s">%(contact)s</a>.</p>
 %(repo_line)s</section>
 <p class="notice">%(notice)s</p>
 <p>The licence of %(name)s is the <strong>PolyForm Noncommercial License 1.0.0</strong>, reproduced in full below,
@@ -138,7 +137,7 @@ unchanged. Official source: <a href="%(official)s">%(official)s</a>.</p>
 <p>The %(name)s binary includes open-source Rust libraries, each under its own licence (MIT, Apache-2.0 and similar).
 Their names, versions and licence texts are listed in
 <a href="third-party-licences.txt">third-party-licences.txt</a>; the terms above apply to %(name)s itself, not to them.</p>
-%(earlier_block)s""" % dict(name=e(NAME), mail=MAIL, repo=REPO,
+%(earlier_block)s""" % dict(name=e(NAME), contact=CONTACT, repo=REPO,
                                repo_line=('<p>The source code is on GitHub: <a href="%s">%s</a>.</p>\n' % (REPO, REPO)) if REPO else '',
                                earlier_block=('<h2 id="earlier-licences">Earlier licences</h2>\n<ul>%s</ul>' % earlier) if EARLIER else '', notice=e(NOTICE), official=OFFICIAL,
                                text=body(md, shift=1), current=e(CURRENT), earlier=earlier)

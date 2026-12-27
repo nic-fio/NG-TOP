@@ -7,6 +7,7 @@ Monitor di sistema da terminale (btop + nvtop + Gestore attività di Windows), d
 - `src/ui/` — "viste" ratatui: una per sezione (panoramica, gpu, processi, rete_dischi, servizi) + componenti comuni.
 - `mockup/` — mockup HTML dell'interfaccia; `mockup/app.html` è il riferimento visivo.
 - `PIANO.md` — piano in corso.
+- `site/` — sito, https://nic-fio.github.io/NG-TOP/ (GitHub Pages): `site/build.sh` lo costruisce, `.github/workflows/site.yml` lo pubblica a ogni push che cambia sito, manuali o licenze. I download sono i file della release della versione in `Cargo.toml`: pubblicare prima la release, poi il push della pagina.
 
 ## Comandi
 - Build statica: `./build.sh` → `dist/ngtop` (target x86_64-unknown-linux-musl, verifica con ldd).

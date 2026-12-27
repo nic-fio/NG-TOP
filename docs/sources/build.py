@@ -408,7 +408,7 @@ SOURCE_PATTERNS = [
     ("site/landing", (".html", ".css", ".js")),
     ("docs/sources", (".py", ".css", ".js")),
 ]
-SOURCE_FILES = ["build.sh", "Cargo.toml", "site/publish.sh", "site/licence-page.py"]
+SOURCE_FILES = ["build.sh", "Cargo.toml", "site/build.sh", "site/licence-page.py"]
 
 
 def sorgenti():

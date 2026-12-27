@@ -22,7 +22,7 @@ S_REQ = p("ngtop asks very little of the machine and of the terminal.", lead=Tru
          "other users' processes need root (" + rif("What you see without administrator rights") + ").")
 
 S_GET = p("ngtop is a single file named <code>ngtop</code>.", lead=True) + \
-    p("Download it from the project site, <code>https://ngtop.nicfio.it</code>. If you prefer to build it yourself you "
+    p("Download it from the project site, <code>https://nic-fio.github.io/NG-TOP/</code>. If you prefer to build it yourself you "
       "need Rust (installed with <code>rustup</code>) with the <code>x86_64-unknown-linux-musl</code> target; then, in "
       "the folder of the sources:") + \
     term("""$ sh build.sh
